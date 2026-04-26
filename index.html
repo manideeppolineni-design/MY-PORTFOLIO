@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manideep Polineni — Full Stack Developer</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --surface: #111118;
+    --surface2: #16161f;
+    --border: rgba(255,255,255,0.07);
+    --accent: #c8a96e;
+    --accent2: #7c9fff;
+    --text: #e8e6e0;
+    --muted: #7a7a8a;
+    --bright: #ffffff;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    line-height: 1.7;
+    overflow-x: hidden;
+    min-height: 100vh;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.4;
+  }
+
+  nav {
+    position: fixed;
+    top: 0; width: 100%;
+    z-index: 100;
+    padding: 1.2rem 4rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(10,10,15,0.92);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--accent);
+    cursor: pointer;
+    background: none;
+    border: none;
+    letter-spacing: 0.02em;
+  }
+
+  .nav-links { display: flex; gap: 0.3rem; list-style: none; }
+
+  .nav-links button {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--muted);
+    background: none;
+    border: 1px solid transparent;
+    cursor: pointer;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.45rem 1rem;
+    border-radius: 2px;
+    transition: all 0.25s;
+  }
+
+  .nav-links button:hover { color: var(--accent); }
+
+  .nav-links button.active {
+    color: var(--accent);
+    background: rgba(200,169,110,0.1);
+    border-color: rgba(200,169,110,0.25);
+  }
+
+  .page {
+    display: none;
+    min-height: 100vh;
+    padding-top: 80px;
+    animation: pageIn 0.35s ease forwards;
+  }
+
+  .page.active { display: block; }
+
+  @keyframes pageIn {
+    from { opacity: 0; transform: translateY(14px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* HOME */
+  .hero {
+    min-height: calc(100vh - 80px);
+    display: flex;
+    align-items: center;
+    padding: 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -200px; right: -200px;
+    width: 700px; height: 700px;
+    background: radial-gradient(circle, rgba(200,169,110,0.08) 0%, transparent 70%);
+    border-radius: 50%;
+    animation: pulse 8s ease-in-out infinite;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -100px; left: -100px;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(124,159,255,0.06) 0%, transparent 70%);
+    border-radius: 50%;
+    animation: pulse 10s ease-in-out infinite reverse;
+  }
+
+  @keyframes pulse {
+    0%,100% { transform: scale(1); opacity: 1; }
+    50%      { transform: scale(1.1); opacity: 0.7; }
+  }
+
+  .hero-content {
+    max-width: 1100px; margin: 0 auto; width: 100%;
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 6rem; align-items: center;
+    position: relative; z-index: 1;
+  }
+
+  .hero-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem; color: var(--accent);
+    letter-spacing: 0.2em; text-transform: uppercase;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-name {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem,5vw,5rem);
+    font-weight: 900; line-height: 1.05;
+    color: var(--bright); margin-bottom: 0.5rem;
+  }
+
+  .hero-name span { color: var(--accent); display: block; }
+
+  .hero-role {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem; font-weight: 400;
+    color: var(--muted); font-style: italic;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-bio {
+    font-size: 0.97rem; color: var(--muted);
+    max-width: 460px; line-height: 1.8;
+    margin-bottom: 2.5rem;
+  }
+
+  .hero-cta { display: flex; gap: 1rem; }
+
+  .btn-primary {
+    background: var(--accent); color: #0a0a0f;
+    padding: 0.85rem 2rem; border-radius: 2px; border: none;
+    cursor: pointer; font-family: 'DM Mono', monospace;
+    font-size: 0.75rem; letter-spacing: 0.1em;
+    text-transform: uppercase; font-weight: 500;
+    transition: all 0.3s;
+  }
+
+  .btn-primary:hover {
+    background: var(--bright);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(200,169,110,0.3);
+  }
+
+  .btn-outline {
+    border: 1px solid var(--border); color: var(--text);
+    padding: 0.85rem 2rem; border-radius: 2px;
+    background: none; cursor: pointer;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem; letter-spacing: 0.1em;
+    text-transform: uppercase; transition: all 0.3s;
+  }
+
+  .btn-outline:hover {
+    border-color: var(--accent); color: var(--accent);
+    transform: translateY(-2px);
+  }
+
+  .hero-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 4px; padding: 2.5rem;
+  }
+
+  .stat-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 1.2rem; margin-bottom: 1.8rem;
+  }
+
+  .stat-item {
+    text-align: center; padding: 1.3rem 1rem;
+    background: var(--surface2);
+    border: 1px solid var(--border); border-radius: 2px;
+  }
+
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem; font-weight: 700;
+    color: var(--accent); display: block;
+  }
+
+  .stat-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.62rem; color: var(--muted);
+    text-transform: uppercase; letter-spacing: 0.1em;
+    margin-top: 0.3rem;
+  }
+
+  .contact-links { display: flex; flex-direction: column; gap: 0.7rem; }
+
+  .contact-item {
+    display: flex; align-items: center; gap: 1rem;
+    padding: 0.75rem 1rem;
+    background: var(--surface2); border: 1px solid var(--border);
+    border-radius: 2px; text-decoration: none;
+    color: var(--text); font-size: 0.87rem;
+    transition: all 0.3s;
+  }
+
+  .contact-item:hover {
+    border-color: var(--accent); color: var(--accent);
+    transform: translateX(4px);
+  }
+
+  .contact-icon { color: var(--accent); font-size: 1rem; width: 20px; text-align: center; }
+
+  /* INNER PAGES */
+  .inner-page {
+    max-width: 1100px; margin: 0 auto;
+    padding: 4rem 4rem 6rem;
+  }
+
+  .page-header {
+    display: flex; align-items: center;
+    gap: 1.5rem; margin-bottom: 3.5rem;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .page-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem; color: var(--accent);
+    letter-spacing: 0.2em;
+  }
+
+  .page-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.8rem; font-weight: 700;
+    color: var(--bright);
+  }
+
+  /* SKILLS */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .skill-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 4px; padding: 2rem;
+    position: relative; overflow: hidden;
+    transition: all 0.3s;
+  }
+
+  .skill-card::before {
+    content: ''; position: absolute;
+    top: 0; left: 0; width: 3px; height: 0;
+    background: var(--accent); transition: height 0.3s;
+  }
+
+  .skill-card:hover { border-color: rgba(200,169,110,0.3); transform: translateY(-3px); }
+  .skill-card:hover::before { height: 100%; }
+
+  .skill-category {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem; color: var(--accent);
+    text-transform: uppercase; letter-spacing: 0.15em;
+    margin-bottom: 1.2rem;
+  }
+
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+
+  .tag {
+    background: var(--surface2); border: 1px solid var(--border);
+    color: var(--text); padding: 0.35rem 0.8rem;
+    border-radius: 2px; font-size: 0.82rem;
+    font-family: 'DM Mono', monospace; transition: all 0.2s;
+  }
+
+  .tag:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* PROJECTS */
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 2rem;
+  }
+
+  .project-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 4px; padding: 2.5rem;
+    position: relative; overflow: hidden;
+    transition: all 0.4s;
+  }
+
+  .project-card::after {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(135deg, rgba(200,169,110,0.05) 0%, transparent 60%);
+    opacity: 0; transition: opacity 0.3s;
+  }
+
+  .project-card:hover {
+    border-color: rgba(200,169,110,0.4);
+    transform: translateY(-5px);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+  }
+
+  .project-card:hover::after { opacity: 1; }
+
+  .project-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 4rem; font-weight: 900;
+    color: rgba(200,169,110,0.08);
+    position: absolute; top: 1rem; right: 1.5rem;
+    line-height: 1;
+  }
+
+  .project-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem; font-weight: 700;
+    color: var(--bright); margin-bottom: 0.8rem;
+    line-height: 1.3;
+  }
+
+  .project-desc {
+    font-size: 0.9rem; color: var(--muted);
+    line-height: 1.75; margin-bottom: 1.5rem;
+  }
+
+  .project-stack { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1.5rem; }
+
+  .stack-tag {
+    background: rgba(200,169,110,0.1);
+    border: 1px solid rgba(200,169,110,0.2);
+    color: var(--accent); padding: 0.25rem 0.6rem;
+    font-family: 'DM Mono', monospace; font-size: 0.68rem;
+    border-radius: 1px; text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  .project-link {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    font-family: 'DM Mono', monospace; font-size: 0.72rem;
+    color: var(--accent); text-decoration: none;
+    text-transform: uppercase; letter-spacing: 0.1em;
+    transition: gap 0.3s;
+  }
+
+  .project-link:hover { gap: 0.8rem; }
+
+  /* RESEARCH */
+  .research-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 4px; padding: 3rem;
+    display: grid; grid-template-columns: 1fr auto;
+    gap: 2rem; align-items: start; transition: all 0.3s;
+  }
+
+  .research-card:hover {
+    border-color: rgba(124,159,255,0.4);
+    box-shadow: 0 10px 40px rgba(124,159,255,0.05);
+  }
+
+  .research-label {
+    font-family: 'DM Mono', monospace; font-size: 0.7rem;
+    color: var(--accent2); text-transform: uppercase;
+    letter-spacing: 0.15em; margin-bottom: 1rem;
+  }
+
+  .research-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem; font-weight: 700;
+    color: var(--bright); margin-bottom: 1rem;
+    line-height: 1.3;
+  }
+
+  .research-desc { font-size: 0.92rem; color: var(--muted); line-height: 1.8; }
+
+  .research-date {
+    font-family: 'DM Mono', monospace; font-size: 0.75rem;
+    color: var(--muted); white-space: nowrap;
+    background: var(--surface2); padding: 0.6rem 1rem;
+    border: 1px solid var(--border); border-radius: 2px;
+  }
+
+  /* EDUCATION */
+  .edu-grid { display: grid; gap: 1.5rem; }
+
+  .edu-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 4px; padding: 2rem 2.5rem;
+    display: grid; grid-template-columns: 1fr auto;
+    gap: 1rem; align-items: center; transition: all 0.3s;
+  }
+
+  .edu-card:hover { border-color: rgba(200,169,110,0.3); transform: translateX(4px); }
+
+  .edu-degree {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.25rem; font-weight: 700;
+    color: var(--bright); margin-bottom: 0.3rem;
+  }
+
+  .edu-institution { font-size: 0.9rem; color: var(--muted); margin-bottom: 0.3rem; }
+
+  .edu-period {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem; color: var(--accent);
+    letter-spacing: 0.08em;
+  }
+
+  .edu-score { text-align: right; }
+
+  .score-val {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem; font-weight: 700;
+    color: var(--accent); display: block;
+  }
+
+  .score-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem; color: var(--muted);
+    text-transform: uppercase; letter-spacing: 0.1em;
+  }
+
+  /* CERTIFICATIONS */
+  .cert-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.2rem; margin-bottom: 3.5rem;
+  }
+
+  .cert-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 4px; padding: 1.8rem 2rem;
+    display: flex; align-items: center; gap: 1rem;
+    transition: all 0.3s;
+  }
+
+  .cert-card:hover { border-color: rgba(200,169,110,0.3); transform: translateY(-2px); }
+
+  .cert-icon { font-size: 1.6rem; min-width: 36px; text-align: center; }
+  .cert-name { font-size: 0.95rem; color: var(--text); font-weight: 500; margin-bottom: 0.2rem; }
+
+  .cert-issuer {
+    font-family: 'DM Mono', monospace; font-size: 0.68rem;
+    color: var(--accent); text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  .sub-header {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem; font-weight: 700;
+    color: var(--bright); margin-bottom: 1.5rem;
+  }
+
+  .events-list { display: grid; gap: 1.2rem; }
+
+  .event-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-left: 3px solid var(--accent2);
+    border-radius: 0 4px 4px 0;
+    padding: 1.5rem 2rem; transition: all 0.3s;
+  }
+
+  .event-card:hover { border-left-color: var(--accent); transform: translateX(4px); }
+
+  .event-title { font-size: 0.95rem; color: var(--text); font-weight: 400; line-height: 1.6; }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 2rem 4rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .footer-text { font-family: 'DM Mono', monospace; font-size: 0.7rem; color: var(--muted); }
+  .footer-name { font-family: 'Playfair Display', serif; font-size: 1rem; color: var(--accent); }
+
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.2rem; }
+    .nav-links button { font-size: 0.62rem; padding: 0.4rem 0.55rem; letter-spacing: 0.05em; }
+    .hero { padding: 3rem 1.5rem; }
+    .hero-content { grid-template-columns: 1fr; gap: 3rem; }
+    .inner-page { padding: 2.5rem 1.5rem 4rem; }
+    .research-card { grid-template-columns: 1fr; }
+    .edu-card { grid-template-columns: 1fr; }
+    footer { padding: 1.5rem; flex-direction: column; gap: 0.5rem; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <span class="nav-logo" onclick="showPage('home')">Manideep Polineni</span>
+  <ul class="nav-links">
+    <li><button onclick="showPage('skills')"         id="nav-skills">Skills</button></li>
+    <li><button onclick="showPage('projects')"       id="nav-projects">Projects</button></li>
+    <li><button onclick="showPage('research')"       id="nav-research">Research</button></li>
+    <li><button onclick="showPage('education')"      id="nav-education">Education</button></li>
+    <li><button onclick="showPage('certifications')" id="nav-certifications">Certifications</button></li>
+  </ul>
+</nav>
+
+<!-- HOME -->
+<div class="page active" id="page-home">
+  <div class="hero">
+    <div class="hero-content">
+      <div>
+        <p class="hero-tag">// Full Stack Developer & CS Student</p>
+        <h1 class="hero-name">Manideep<span>Polineni.</span></h1>
+        <p class="hero-role">Building data-driven & AI-powered applications</p>
+        <p class="hero-bio">Motivated Computer Science student with a strong foundation in full-stack development, passionate about creating applications that drive growth and enable better decision-making.</p>
+        <div class="hero-cta">
+          <button class="btn-primary" onclick="showPage('projects')">View Projects</button>
+          <button class="btn-outline" onclick="showPage('education')">About Me</button>
+        </div>
+      </div>
+      <div class="hero-card">
+        <div class="stat-grid">
+          <div class="stat-item"><span class="stat-num">8.92</span><span class="stat-label">CGPA / 10</span></div>
+          <div class="stat-item"><span class="stat-num">98.4</span><span class="stat-label">% in 12th</span></div>
+          <div class="stat-item"><span class="stat-num">2</span><span class="stat-label">Projects</span></div>
+          <div class="stat-item"><span class="stat-num">1</span><span class="stat-label">Research Paper</span></div>
+        </div>
+        <div class="contact-links">
+          <a href="mailto:manideeppolineni@gmail.com" class="contact-item"><span class="contact-icon">✉</span>manideeppolineni@gmail.com</a>
+          <a href="https://github.com" target="_blank" class="contact-item"><span class="contact-icon">⌥</span>GitHub Profile</a>
+          <a href="https://linkedin.com" target="_blank" class="contact-item"><span class="contact-icon">↗</span>LinkedIn Profile</a>
+          <span class="contact-item"><span class="contact-icon">✆</span>+91 9110772026</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <footer>
+    <p class="footer-text">© 2026 — Designed & Built with precision</p>
+    <p class="footer-name">Manideep Polineni</p>
+    <p class="footer-text">Tamil Nadu, India</p>
+  </footer>
+</div>
+
+<!-- SKILLS -->
+<div class="page" id="page-skills">
+  <div class="inner-page">
+    <div class="page-header">
+      <span class="page-num">01</span>
+      <h1 class="page-title">Technical Skills</h1>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-card">
+        <p class="skill-category">Programming Languages</p>
+        <div class="skill-tags"><span class="tag">Java</span><span class="tag">C</span><span class="tag">JavaScript</span></div>
+      </div>
+      <div class="skill-card">
+        <p class="skill-category">Web Technologies</p>
+        <div class="skill-tags"><span class="tag">HTML5</span><span class="tag">CSS3</span><span class="tag">React</span><span class="tag">JavaScript</span></div>
+      </div>
+      <div class="skill-card">
+        <p class="skill-category">Backend & APIs</p>
+        <div class="skill-tags"><span class="tag">Node.js</span><span class="tag">Express.js</span><span class="tag">REST APIs</span></div>
+      </div>
+      <div class="skill-card">
+        <p class="skill-category">Databases</p>
+        <div class="skill-tags"><span class="tag">MySQL</span><span class="tag">MongoDB</span></div>
+      </div>
+      <div class="skill-card">
+        <p class="skill-category">Developer Tools</p>
+        <div class="skill-tags"><span class="tag">Git</span><span class="tag">GitHub</span><span class="tag">VS Code</span><span class="tag">Google Colab</span><span class="tag">Jupyter</span><span class="tag">Anaconda</span></div>
+      </div>
+      <div class="skill-card">
+        <p class="skill-category">Core CS Subjects</p>
+        <div class="skill-tags"><span class="tag">DSA</span><span class="tag">OS</span><span class="tag">DBMS</span><span class="tag">Networks</span><span class="tag">Architecture</span></div>
+      </div>
+    </div>
+  </div>
+  <footer>
+    <p class="footer-text">© 2026 — Designed & Built with precision</p>
+    <p class="footer-name">Manideep Polineni</p>
+    <p class="footer-text">Tamil Nadu, India</p>
+  </footer>
+</div>
+
+<!-- PROJECTS -->
+<div class="page" id="page-projects">
+  <div class="inner-page">
+    <div class="page-header">
+      <span class="page-num">02</span>
+      <h1 class="page-title">Projects</h1>
+    </div>
+    <div class="projects-grid">
+      <div class="project-card">
+        <span class="project-num">01</span>
+        <h3 class="project-title">Farmers Market & Direct Sales Web App</h3>
+        <p class="project-desc">A full-stack web application enabling farmers to sell agricultural products directly to consumers — eliminating intermediaries and creating a transparent marketplace. Features RESTful APIs for authentication, product management, and order processing.</p>
+        <div class="project-stack">
+          <span class="stack-tag">Node.js</span><span class="stack-tag">Express.js</span><span class="stack-tag">MongoDB</span><span class="stack-tag">HTML</span><span class="stack-tag">CSS</span><span class="stack-tag">JavaScript</span>
+        </div>
+        <a href="https://github.com" target="_blank" class="project-link">View on GitHub →</a>
+      </div>
+      <div class="project-card">
+        <span class="project-num">02</span>
+        <h3 class="project-title">Digital Notice Board & Announcement System</h3>
+        <p class="project-desc">A digital platform for publishing and managing college announcements in real time. Features admin authentication, notice management modules, and a seamless backend built with Node.js and MongoDB.</p>
+        <div class="project-stack">
+          <span class="stack-tag">React</span><span class="stack-tag">Node.js</span><span class="stack-tag">Express.js</span><span class="stack-tag">MongoDB</span><span class="stack-tag">HTML</span><span class="stack-tag">CSS</span>
+        </div>
+        <a href="https://github.com" target="_blank" class="project-link">View on GitHub →</a>
+      </div>
+    </div>
+  </div>
+  <footer>
+    <p class="footer-text">© 2026 — Designed & Built with precision</p>
+    <p class="footer-name">Manideep Polineni</p>
+    <p class="footer-text">Tamil Nadu, India</p>
+  </footer>
+</div>
+
+<!-- RESEARCH -->
+<div class="page" id="page-research">
+  <div class="inner-page">
+    <div class="page-header">
+      <span class="page-num">03</span>
+      <h1 class="page-title">Research</h1>
+    </div>
+    <div class="research-card">
+      <div>
+        <p class="research-label">// Co-authored Research Paper</p>
+        <h3 class="research-title">Web Application for Local Farmers Market and Direct Sales</h3>
+        <p class="research-desc">Co-authored a research paper focused on eliminating middlemen in the agricultural supply chain through a digital marketplace. Designed system modules including farmer authentication, product management, and database integration. Proposed a transparent digital platform enabling farmers to sell products directly to consumers, improving livelihoods and reducing supply chain inefficiencies.</p>
+      </div>
+      <div class="research-date">November 2025</div>
+    </div>
+  </div>
+  <footer>
+    <p class="footer-text">© 2026 — Designed & Built with precision</p>
+    <p class="footer-name">Manideep Polineni</p>
+    <p class="footer-text">Tamil Nadu, India</p>
+  </footer>
+</div>
+
+<!-- EDUCATION -->
+<div class="page" id="page-education">
+  <div class="inner-page">
+    <div class="page-header">
+      <span class="page-num">04</span>
+      <h1 class="page-title">Education</h1>
+    </div>
+    <div class="edu-grid">
+      <div class="edu-card">
+        <div>
+          <h3 class="edu-degree">B.Tech — Computer Science & Engineering</h3>
+          <p class="edu-institution">Kalasalingam University, Tamil Nadu, India</p>
+          <p class="edu-period">Expected 2027</p>
+        </div>
+        <div class="edu-score"><span class="score-val">8.92</span><span class="score-label">CGPA / 10</span></div>
+      </div>
+      <div class="edu-card">
+        <div>
+          <h3 class="edu-degree">Intermediate (MPC)</h3>
+          <p class="edu-institution">Narayana Junior College, Andhra Pradesh, India</p>
+          <p class="edu-period">2021 — 2023</p>
+        </div>
+        <div class="edu-score"><span class="score-val">98.4%</span><span class="score-label">Percentage</span></div>
+      </div>
+    </div>
+  </div>
+  <footer>
+    <p class="footer-text">© 2026 — Designed & Built with precision</p>
+    <p class="footer-name">Manideep Polineni</p>
+    <p class="footer-text">Tamil Nadu, India</p>
+  </footer>
+</div>
+
+<!-- CERTIFICATIONS -->
+<div class="page" id="page-certifications">
+  <div class="inner-page">
+    <div class="page-header">
+      <span class="page-num">05</span>
+      <h1 class="page-title">Certifications</h1>
+    </div>
+    <div class="cert-grid">
+      <div class="cert-card">
+        <div class="cert-icon">🗄</div>
+        <div><p class="cert-name">Database Management Systems</p><p class="cert-issuer">CodeChef</p></div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-icon">☕</div>
+        <div><p class="cert-name">Java Programming Language</p><p class="cert-issuer">CodeTantra</p></div>
+      </div>
+    </div>
+    <h2 class="sub-header">Workshops & Events</h2>
+    <div class="events-list">
+      <div class="event-card">
+        <p class="event-title">Selected participant in <strong>Innovation, Design and Entrepreneurship (IDE) Bootcamp – Edition 3, Phase I</strong>, conducted by AICTE at GITAM University, Bengaluru (April 2026).</p>
+      </div>
+      <div class="event-card">
+        <p class="event-title">Competed in multiple hackathons including <strong>Digital Forensics Signals</strong> and <strong>Disaster Management System</strong>, focusing on problem-solving and rapid prototyping.</p>
+      </div>
+    </div>
+  </div>
+  <footer>
+    <p class="footer-text">© 2026 — Designed & Built with precision</p>
+    <p class="footer-name">Manideep Polineni</p>
+    <p class="footer-text">Tamil Nadu, India</p>
+  </footer>
+</div>
+
+<script>
+  function showPage(id) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.nav-links button').forEach(b => b.classList.remove('active'));
+    document.getElementById('page-' + id).classList.add('active');
+    const btn = document.getElementById('nav-' + id);
+    if (btn) btn.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }
+</script>
+</body>
+</html>
